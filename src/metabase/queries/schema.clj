@@ -422,6 +422,6 @@
                           :embedding_params :enable_embedding :embedding_type :entity_id :public_uuid :type :name
                           :card_schema :result_metadata :database_id :collection_id :dimensions :creator_id
                           :dataset_query :dimension_mappings :parameter_mappings :visualization_settings :parameters
-                          :dashboard_id :made_public_by_id :document_id]]
+                          :dashboard_id :made_public_by_id :document_id :product_analysis]]
     [:map {:closed true}
      [:serdes/meta {:optional true} ::models.schema/external-meta]]]])
