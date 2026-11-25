@@ -49,6 +49,7 @@ import type {
   Collection,
   Database,
   Dataset,
+  Settings,
   Timeline,
   UnsavedCard,
   User,
@@ -256,6 +257,7 @@ interface SetupOpts {
    * `afterEach` with `window.history.replaceState(null, "", "/")`.
    */
   syncWindowLocation?: boolean;
+  settings?: Partial<Settings>;
 }
 
 export const setup = async ({
@@ -285,12 +287,13 @@ export const setup = async ({
   hasAcknowledgedModelModal = false,
   collections = [TEST_COLLECTION],
   syncWindowLocation = false,
+  settings = {},
 }: SetupOpts) => {
   setupUserMetabotPermissionsEndpoint();
   setupDatabasesEndpoints([database]);
   setupCardDataset({ dataset });
   setupSearchEndpoints([]);
-  setupPropertiesEndpoints(createMockSettings());
+  setupPropertiesEndpoints(createMockSettings(settings));
   setupCollectionsEndpoints({ collections: [] });
   setupBookmarksEndpoints(bookmarks);
   setupTimelinesEndpoints(timelinesResponse ?? timelines);
@@ -359,7 +362,10 @@ export const setup = async ({
       initialRoute,
       storeInitialState: createMockState({
         currentUser,
-        settings: mockSettings({ "site-url": "http://localhost:3000" }),
+        settings: mockSettings({
+          "site-url": "http://localhost:3000",
+          ...settings,
+        }),
       }),
     },
   );
