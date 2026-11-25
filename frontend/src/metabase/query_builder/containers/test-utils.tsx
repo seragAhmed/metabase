@@ -49,6 +49,7 @@ import type {
   Collection,
   Database,
   Dataset,
+  Settings,
   Timeline,
   UnsavedCard,
   User,
@@ -243,6 +244,11 @@ interface SetupOpts {
   withUndos?: boolean;
   currentUser?: User;
   /**
+   * Overrides of the instance settings, in the store and in
+   * GET /api/session/properties.
+   */
+  settings?: Partial<Settings>;
+  /**
    * Set to false to look at the page while the question is still loading.
    */
   waitForLoad?: boolean;
@@ -281,6 +287,7 @@ export const setup = async ({
       can_create_native_queries: true,
     }),
   }),
+  settings = {},
   waitForLoad = true,
   hasAcknowledgedModelModal = false,
   collections = [TEST_COLLECTION],
@@ -290,7 +297,7 @@ export const setup = async ({
   setupDatabasesEndpoints([database]);
   setupCardDataset({ dataset });
   setupSearchEndpoints([]);
-  setupPropertiesEndpoints(createMockSettings());
+  setupPropertiesEndpoints(createMockSettings(settings));
   setupCollectionsEndpoints({ collections: [] });
   setupBookmarksEndpoints(bookmarks);
   setupTimelinesEndpoints(timelinesResponse ?? timelines);
@@ -359,7 +366,10 @@ export const setup = async ({
       initialRoute,
       storeInitialState: createMockState({
         currentUser,
-        settings: mockSettings({ "site-url": "http://localhost:3000" }),
+        settings: mockSettings({
+          "site-url": "http://localhost:3000",
+          ...settings,
+        }),
       }),
     },
   );
