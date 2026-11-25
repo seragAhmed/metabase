@@ -49,6 +49,7 @@ import type {
   Collection,
   Database,
   Dataset,
+  Settings,
   Timeline,
   UnsavedCard,
   User,
@@ -256,6 +257,11 @@ interface SetupOpts {
    * `afterEach` with `window.history.replaceState(null, "", "/")`.
    */
   syncWindowLocation?: boolean;
+  /**
+   * Settings for the store, which also reach the metadata that the query
+   * builder computes drills with (e.g. `enable-xrays`).
+   */
+  settings?: Partial<Settings>;
 }
 
 export const setup = async ({
@@ -285,6 +291,7 @@ export const setup = async ({
   hasAcknowledgedModelModal = false,
   collections = [TEST_COLLECTION],
   syncWindowLocation = false,
+  settings = {},
 }: SetupOpts) => {
   setupUserMetabotPermissionsEndpoint();
   setupDatabasesEndpoints([database]);
@@ -359,7 +366,10 @@ export const setup = async ({
       initialRoute,
       storeInitialState: createMockState({
         currentUser,
-        settings: mockSettings({ "site-url": "http://localhost:3000" }),
+        settings: mockSettings({
+          "site-url": "http://localhost:3000",
+          ...settings,
+        }),
       }),
     },
   );
